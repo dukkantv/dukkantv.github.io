@@ -1,0 +1,32 @@
+{
+ "name": "Wonderpost",
+ "short_name": "Wonderpost",
+ "description": "Sudoku, solitaire, mahjong, blocks, 2048 and more. A new letter with three puzzles every day, the same for everyone in the world. Works offline.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#1d5dab",
+ "theme_color": "#17233f",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "simge-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "simge-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "simge-maske-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
