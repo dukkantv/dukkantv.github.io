@@ -84,6 +84,10 @@ footer a { color: var(--muted); }
 .applinks { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
 .applinks .play { background: #c62828; color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; padding: 9px 16px; border-radius: 999px; }
 .tester { margin-top: 16px; }
+.canli .card { padding: 0; overflow: hidden; }
+.canli img { display: block; width: 100%; height: auto; }
+.canli .ic { padding: 16px 20px 20px; }
+.canli h3 { font-size: 21px; margin: 0; }
 .sayac { display: flex; justify-content: center; gap: 36px; margin-bottom: 18px; }
 .sayac[hidden] { display: none; }
 .sayac b { display: block; font: 800 24px/1.2 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -96,10 +100,26 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
   <img src="logo.png" alt="Dükkan TV Stüdyo logosu">
   <h1>Dükkan TV Stüdyo</h1>
   <p class="lead">Telefonunu ve hesaplarını koruyan rehberler, Osmanlı'nın saklı sayfaları, içe dokunan aile hikâyeleri, çözmesi sana kalan dedektif dosyaları ve 81 ilin arenası. Her gün yeni video.</p>
-  <nav class="menu"><a href="#videolar">Son videolar</a><a href="#kanallar">Kanallar</a><a href="#uygulamalar">Uygulamalar</a></nav>
+  <nav class="menu"><a href="#canli">Canlı yayın</a><a href="#videolar">Son videolar</a><a href="#kanallar">Kanallar</a><a href="#uygulamalar">Uygulamalar</a></nav>
 </header>
 
 <main class="in">
+  <h2 id="canli">Canlı yayın oyunları</h2>
+  <div class="apps canli">
+    <div class="card">
+      <a href="iller-savasi/"><img src="kanallar/canli_iller.webp" alt="81 ilin renkli haritada savaşı" width="720" height="450"></a>
+      <div class="ic"><h3>1. İller Savaşıyor</h3><p>81 il haritada kapışıyor. Şehrini yaz, ilin güçlensin, son kalan kazansın.</p><div class="applinks"><a class="play" href="iller-savasi/" aria-label="İller Savaşıyor oyununu aç">Oyunu aç</a></div></div>
+    </div>
+    <div class="card">
+      <a href="sehir-savasi/"><img src="kanallar/canli_sehir.webp" alt="Kırmızı ve yeşil askerlerin iki şehir arasındaki savaşı" width="720" height="450"></a>
+      <div class="ic"><h3>2. Şehir Savaşı</h3><p>Kırmızı mı, yeşil mi? Tarafını yaz, askerin sahaya insin, rakip şehri yık.</p><div class="applinks"><a class="play" href="sehir-savasi/" aria-label="Şehir Savaşı oyununu aç">Oyunu aç</a></div></div>
+    </div>
+    <div class="card">
+      <a href="lav-kulesi/"><img src="kanallar/canli_lav.webp" alt="Lavın üstündeki pembe ve mavi zeminlerde duran karakterler" width="720" height="450"></a>
+      <div class="ic"><h3>3. Lav Kulesi</h3><p>Soruya SOL ya da SAĞ yaz. Yanlış zemin kırılır, üstündekiler lava düşer.</p><div class="applinks"><a class="play" href="lav-kulesi/" aria-label="Lav Kulesi oyununu aç">Oyunu aç</a></div></div>
+    </div>
+  </div>
+
   <h2 id="videolar">Son videolar</h2>
   <div class="tabs" role="group" aria-label="Kanal seç">
     <button type="button" data-l="UULFWxj1-yVKHlF57ak3g9xGSw" aria-pressed="true">Kanal Deneyi</button>
