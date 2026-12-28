@@ -31,4 +31,4 @@ const S={ac:null,ix:null,bin:null,kuy:[],cal:0,son:{},
  efekt(tip){if(!ayS||!S.ac)return;const t=S.ac.currentTime;if(tip=="guc"){S.nota(520,t,.12,.25,"square");S.nota(780,t+.08,.18,.25,"square")}else if(tip=="ele"){S.nota(160,t,.5,.5,"sawtooth");S.vur(t,.9,500)}else if(tip=="tik")S.nota(980,t,.05,.18,"square");else if(tip=="kaz")[523,659,784,1047].forEach((f,i)=>S.nota(f,t+i*.13,.5,.35,"triangle"))}};
 
 Object.assign(S,{bum(g=1){if(!S.ac)return;const t=S.ac.currentTime,o=S.ac.createOscillator(),q=S.ac.createGain();o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(29,t+.35);q.gain.setValueAtTime(.95*g,t);q.gain.exponentialRampToValueAtTime(.001,t+.55);o.connect(q);q.connect(S.mz);o.start(t);o.stop(t+.57);S.vur(t,.6*g,300)},kilic(){if(!S.ac)return;const t=S.ac.currentTime,f=2100+R()*2300;S.nota(f,t,.07,.03,"triangle");S.nota(f*1.47,t,.05,.02,"square")}});
-</script><script type="module" src="sehir.js?v=14"></script></body></html>
+</script><script type="module" src="sehir.js?v=15"></script></body></html>
