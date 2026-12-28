@@ -43,7 +43,7 @@ html,body{height:100%;overflow:hidden;background:#0a1020;color:#fff;font-family:
 <div id="son"><span id="s1">ŞAMPİYON</span><b id="s2"></b><em id="s3"></em></div>
 <div id="menu"><h1>İLLER SAVAŞIYOR</h1><p>Haritayı seç, başlat. Yorumda adı geçen il kendiliğinden güçlenir, sunucu cevap verir. İstersen haritada ile dokunarak sen de güçlendirebilirsin.</p><div id="hs"></div>
 <div class="ay"><button class="ac sec" id="aS">SES AÇIK</button><button class="ac sec" id="aM">MÜZİK AÇIK</button></div><div class="ay" style="grid-template-columns:1fr"><button class="ac sec" id="aO">BİTİNCE SIRADAKİ HARİTA</button></div><button id="git">BAŞLAT</button><p id="dm"></p><button id="dn" class="kc" style="display:none;border-color:#ffc93a;color:#ffc93a">ANAHTARI DENE</button><button id="ac" class="kc"></button><div id="kt" style="display:none"><label>TikTok kullanıcı adı<input id="ku" autocomplete="off" autocapitalize="none"></label><label>Yorum anahtarı<input id="an" type="password" autocomplete="off" placeholder="Buraya yapıştır"></label><button id="kay" class="kc">KAYDET</button></div><p id="dr"></p></div>
-<script src="../ortak/uzman.js?v=1"></script><script src="../sehir-savasi/sunucu.js?v=3"></script><script>
+<script src="../ortak/uzman.js?v=2"></script><script src="../sehir-savasi/sunucu.js?v=3"></script><script>
 // Chrome'da "masaüstü sitesi" açıksa sayfa ~980 px sanılır ve küçücük/kayık görünür: telefon genişliğine göre büyüt
 let Z=1;const zbul=()=>{const w=document.documentElement.clientWidth,k=Math.min(screen.width,screen.height);Z=navigator.maxTouchPoints>0&&k<600&&innerHeight>innerWidth&&w>k*1.15?w/k:1;document.documentElement.style.setProperty("--z",Z)},EN=()=>document.documentElement.clientWidth/Z,BOY=()=>innerHeight/Z;zbul();
 
@@ -126,7 +126,7 @@ const kac=s=>String(s).replace(/[<>&"]/g,q=>({"<":"&lt;",">":"&gt;","&":"&amp;",
 let RP=null,ADI=new Map();const kat=s=>s.toLocaleLowerCase("tr").replace(/[çğıöşüâîû]/g,q=>({"ç":"c","ğ":"g","ı":"i","ö":"o","ş":"s","ü":"u","â":"a","î":"i","û":"u"}[q]));
 const SON=[];function soz(g,t){const L0=t==null?RP.d[g]:RP.t[g][t],L1=L0.filter(k=>!KON.klon||S.ix2[k]),L=L1.length?L1:L0,u=L.filter(k=>!SON.includes(k)),Q=u.length?u:L.filter(k=>k!=SON[SON.length-1]),k=UZ.sec(Q.length?Q:L);SON.push(k);if(SON.length>70)SON.shift();return{k,m:RP.m[k],g}}
 /* hazır sözün tutmadığı mesaja, hazırsa, ortak beyinden özel cevap */
-function dogac(e,ad,m,durum,il,once){UZ.n.cevapsiz++;UZ.sor(m,durum,il,once).then(c=>{if(!c||!BEYIN.L.includes(e))return;e.c=ad+", "+(/^(Ben|Hoş)/.test(c)?c[0].toLocaleLowerCase("tr")+c.slice(1):c);BEYIN.ciz();SN.tepki("bak",1.4)})}
+function dogac(e,ad,m,durum,il,once){UZ.n.cevapsiz++;UZ.sor(m,durum,il,once).then(c=>{if(!c||!BEYIN.L.includes(e))return;e.c=ad+"! "+c;BEYIN.ciz();SN.tepki("bak",1.4)})}
 /* konuşma sırası: klon ses varsa onu çalar, yoksa telefonun Türkçe sesiyle okur; ağız ikisinde de oynar */
 const KON={q:[],cev:0,m:0,bos:0,tts:0,klon:0,
  async yukle(){RP=await fetch("replik.json?v=3").then(r=>r.json());RP.ad.forEach((a,i)=>ADI.set(kat(a),i));try{const [a,b]=await Promise.all([fetch("ses2.json?v=3").then(r=>{if(!r.ok)throw 0;return r.json()}),fetch("ses2.bin?v=3").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})]);S.ix2=a;S.bin2=b;this.klon=1}catch{this.klon=0}},
